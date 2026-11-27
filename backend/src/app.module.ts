@@ -8,8 +8,8 @@ import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard, RolesGuard } from './common/guards';
 import { HttpExceptionFilter } from './common/http-exception.filter';
 import { databaseConfig } from './database/database.config';
-import { ENTITIES } from './database/entities';
 import { DriversModule } from './drivers/drivers.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { RoutesModule } from './routes/routes.module';
 import { StopsModule } from './stops/stops.module';
 import { UsersModule } from './users/users.module';
@@ -19,7 +19,6 @@ import { VehiclesModule } from './vehicles/vehicles.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({ inject: [ConfigService], useFactory: databaseConfig }),
-    TypeOrmModule.forFeature(ENTITIES),
     // General rate limit: 100 requests per minute per IP
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     AuthModule,
@@ -28,6 +27,7 @@ import { VehiclesModule } from './vehicles/vehicles.module';
     VehiclesModule,
     RoutesModule,
     StopsModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [

@@ -19,8 +19,8 @@ import { VehiclesModule } from './vehicles/vehicles.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({ inject: [ConfigService], useFactory: databaseConfig }),
-    // General rate limit: 100 requests per minute per IP
-    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
+    // General rate limit: 300 requests per minute per IP
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]),
     AuthModule,
     UsersModule,
     DriversModule,

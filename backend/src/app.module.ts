@@ -10,6 +10,8 @@ import { HttpExceptionFilter } from './common/http-exception.filter';
 import { databaseConfig } from './database/database.config';
 import { ENTITIES } from './database/entities';
 import { DriversModule } from './drivers/drivers.module';
+import { RoutesModule } from './routes/routes.module';
+import { StopsModule } from './stops/stops.module';
 import { UsersModule } from './users/users.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
 
@@ -24,6 +26,8 @@ import { VehiclesModule } from './vehicles/vehicles.module';
     UsersModule,
     DriversModule,
     VehiclesModule,
+    RoutesModule,
+    StopsModule,
   ],
   controllers: [AppController],
   providers: [
